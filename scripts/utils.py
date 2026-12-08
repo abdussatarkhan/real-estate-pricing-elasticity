@@ -10,7 +10,10 @@ import logging
 import yaml
 import numpy as np
 import pandas as pd
-import duckdb
+try:
+    import duckdb
+except ImportError:
+    duckdb = None
 from typing import Dict, Any, Optional, Tuple, List
 from pathlib import Path
 
@@ -106,6 +109,8 @@ class DuckDBManager:
         else:
             os.makedirs(os.path.dirname(db_path), exist_ok=True)
             self.db_path = db_path
+        if duckdb is None:
+            raise ImportError('duckdb package is required for DuckDBManager')
         self.conn = duckdb.connect(database=self.db_path)
         logger.info(f"Connected to DuckDB instance: {self.db_path}")
 

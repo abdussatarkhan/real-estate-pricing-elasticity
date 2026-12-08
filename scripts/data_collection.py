@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Tuple, Tuple, Tuple
 
 # Add scripts directory to path if needed
 sys.path.insert(0, str(Path(__file__).resolve().parent))
